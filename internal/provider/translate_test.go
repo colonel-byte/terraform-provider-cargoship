@@ -342,6 +342,7 @@ func TestTranslateCarriesHostOverrides(t *testing.T) {
 	model.Hosts[1].Environment = map[string]string{"NO_PROXY": "10.0.0.0/8"}
 	model.Hosts[1].NodeLabels = map[string]string{"adrp.xyz/purpose-infra": "true"}
 	model.Hosts[1].NodeTaints = []string{"adrp.xyz/infra=true:NoSchedule"}
+	model.Hosts[1].ProviderID = "lxc:///worker-1"
 	model.Hosts[1].Ports = []portModel{
 		{
 			Port:     "2049",
@@ -371,6 +372,9 @@ func TestTranslateCarriesHostOverrides(t *testing.T) {
 	}
 	if len(host.Engine.NodeTaints) != 1 {
 		t.Errorf("the node taints are %+v", host.Engine.NodeTaints)
+	}
+	if host.Engine.ProviderID != "lxc:///worker-1" {
+		t.Errorf("the provider id is %q, want lxc:///worker-1", host.Engine.ProviderID)
 	}
 	if len(host.Host.Ports) != 1 || host.Host.Ports[0].Protocol != "udp" {
 		t.Errorf("the ports are %+v", host.Host.Ports)

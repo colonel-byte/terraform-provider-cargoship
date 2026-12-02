@@ -114,6 +114,7 @@ Optional:
 - `private_address` (String) Overrides the private address the facts phase would discover.
 - `private_interface` (String) Overrides the private interface the facts phase would discover, for a node with more than one.
 - `profile` (String) The profile this host selects from the cluster's profile map, which also becomes its `node-role.kubernetes.io/<profile>` label when `label_nodes` is set.
+- `provider_id` (String) The cloud provider node identifier the kubelet registers this node with (`--provider-id`). The kubelet reads it only at registration, so it must be set before the node first joins -- a node that already registered without one keeps an empty `Node.spec.providerID` until it re-registers.
 - `state` (String) The lifecycle state of this host: `present` (the default) or `absent`. Marking a host `absent` drains it, deletes it from the cluster and uninstalls its engine on the next apply, while every other host keeps running.
 
 The block stays where it is afterwards -- `removed` records that the work is done, so later applies leave the machine alone and never try to reach one that has been decommissioned. Delete the block whenever it suits; nothing depends on it going.

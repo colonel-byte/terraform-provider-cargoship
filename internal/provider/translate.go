@@ -88,6 +88,9 @@ type hostModel struct {
 	PrivateInterface string
 	// Environment are environment variables cargoship sets on the host.
 	Environment map[string]string
+	// ProviderID is the cloud provider node identifier the kubelet registers this node with
+	// (--provider-id). Per-node, so it has no profile counterpart.
+	ProviderID string
 	// NodeLabels and NodeTaints are this host's own, which replace whatever its profile sets
 	// rather than merging with them.
 	NodeLabels map[string]string
@@ -332,6 +335,7 @@ func hostFrom(model hostModel) (*cluster.Host, error) {
 		Engine: cluster.HostEngine{
 			NodeLabels: model.NodeLabels,
 			NodeTaints: model.NodeTaints,
+			ProviderID: model.ProviderID,
 		},
 		ClientWithConfig: rig.ClientWithConfig{
 			ConnectionConfig: rig.CompositeConfig{SSH: sshCfg},
