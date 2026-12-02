@@ -122,6 +122,7 @@ type clusterHost struct {
 
 	PrivateInterface types.String      `tfsdk:"private_interface"`
 	Environment      map[string]string `tfsdk:"environment"`
+	ProviderID       types.String      `tfsdk:"provider_id"`
 	NodeLabels       map[string]string `tfsdk:"node_labels"`
 	NodeTaints       []string          `tfsdk:"node_taints"`
 	Ports            []portAttr        `tfsdk:"ports"`
@@ -1020,6 +1021,13 @@ func clusterHostAttributes() map[string]schema.Attribute {
 		Optional:            true,
 		ElementType:         types.StringType,
 	}
+	attributes["provider_id"] = schema.StringAttribute{
+		MarkdownDescription: "The cloud provider node identifier the kubelet registers this node with " +
+			"(`--provider-id`). The kubelet reads it only at registration, so it must be set before the node " +
+			"first joins -- a node that already registered without one keeps an empty `Node.spec.providerID` " +
+			"until it re-registers.",
+		Optional: true,
+	}
 	attributes["node_labels"] = schema.MapAttribute{
 		MarkdownDescription: "Kubernetes node labels for this host. They **replace** the labels of the profile the " +
 			"host selects rather than merging with them.",
@@ -1205,6 +1213,7 @@ func clusterModelOf(model clusterResourceModel) clusterModel {
 			PrivateAddress:   host.PrivateAddress.ValueString(),
 			PrivateInterface: host.PrivateInterface.ValueString(),
 			Environment:      host.Environment,
+			ProviderID:       host.ProviderID.ValueString(),
 			NodeLabels:       host.NodeLabels,
 			NodeTaints:       host.NodeTaints,
 			Ports:            portsOf(host.Ports),
