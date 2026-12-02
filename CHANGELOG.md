@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.10.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.9.0...v0.10.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* add per-host provider_id via cargoship v0.45.0 ([#45](https://github.com/colonel-byte/terraform-provider-cargoship/issues/45))
+
+### Features
+
+* add per-host provider_id via cargoship v0.45.0 ([#45](https://github.com/colonel-byte/terraform-provider-cargoship/issues/45)) ([ed8b41d](https://github.com/colonel-byte/terraform-provider-cargoship/commit/ed8b41de302fe8a1362f2cef76f498b2179c10bf))
+
+
+### Build
+
+* **deps:** bump j178/prek-action from 3.1.1 to 3.1.2 in the core group ([#44](https://github.com/colonel-byte/terraform-provider-cargoship/issues/44)) ([cb7bfaa](https://github.com/colonel-byte/terraform-provider-cargoship/commit/cb7bfaad9abfeb8a27f83d39ef64dc297a0bdfc0))
+* **deps:** bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the core group ([#42](https://github.com/colonel-byte/terraform-provider-cargoship/issues/42)) ([605dd90](https://github.com/colonel-byte/terraform-provider-cargoship/commit/605dd907015dfe8bebc62531a788ba89b8a2192e))
+
 ## [0.9.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.8.0...v0.9.0) (2026-11-27)
 
 
