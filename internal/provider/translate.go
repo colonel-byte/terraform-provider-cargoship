@@ -110,6 +110,12 @@ type clusterModel struct {
 	Name string
 	// LoadBalancer is the address clients use to reach the control plane.
 	LoadBalancer string
+	// TrustedSources lists CIDR blocks or inclusive IP ranges every node's firewall trusts for
+	// node-to-node communication, becoming .spec.config.trust.sources.
+	TrustedSources []string
+	// TrustedInterfaces lists interface names every node's firewall trusts fully, becoming
+	// .spec.config.trust.interfaces.
+	TrustedInterfaces []string
 	// Values is the raw YAML string overriding the package's values.
 	Values string
 	// Profiles maps a profile name to the overrides a host selecting it receives. A profile is
@@ -238,8 +244,12 @@ func translate(ctx context.Context, model clusterModel) (*cluster.Cluster, error
 		Spec: cluster.Spec{
 			Config: cluster.Config{
 				LoadBalancer: model.LoadBalancer,
-				Profiles:     profiles,
-				Values:       values,
+				Trust: cluster.Trust{
+					Sources:    model.TrustedSources,
+					Interfaces: model.TrustedInterfaces,
+				},
+				Profiles: profiles,
+				Values:   values,
 			},
 			Hosts: hosts,
 		},

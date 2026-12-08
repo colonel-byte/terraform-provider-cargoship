@@ -65,9 +65,11 @@ const (
 
 // clusterResourceModel is the resource's state.
 type clusterResourceModel struct {
-	Name         types.String `tfsdk:"name"`
-	LoadBalancer types.String `tfsdk:"load_balancer"`
-	Package      types.String `tfsdk:"package"`
+	Name              types.String `tfsdk:"name"`
+	LoadBalancer      types.String `tfsdk:"load_balancer"`
+	TrustedSources    []string     `tfsdk:"trusted_sources"`
+	TrustedInterfaces []string     `tfsdk:"trusted_interfaces"`
+	Package           types.String `tfsdk:"package"`
 
 	ModifyHosts         types.Bool   `tfsdk:"modify_hosts"`
 	ModifyFirewall      types.Bool   `tfsdk:"modify_firewall"`
@@ -181,6 +183,26 @@ func (r *clusterResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 			"load_balancer": schema.StringAttribute{
 				MarkdownDescription: "The address clients use to reach the control plane.",
 				Required:            true,
+			},
+			"trusted_sources": schema.ListAttribute{
+				MarkdownDescription: "Addresses every node's firewall trusts for node-to-node communication, on top " +
+					"of the discovered node addresses and the cluster's pod and service CIDRs that cargoship trusts " +
+					"itself. Each entry is a CIDR block, `10.0.0.0/16`, or an inclusive range, `10.1.2.2-10.1.2.150`. " +
+					"This is what a cloud or DHCP fleet needs, where a node's address is not known when the cluster " +
+					"is written down and nodes come and go. Every entry is trusted as fully as a node is, so keep " +
+					"the blocks as narrow as the fleet allows.",
+				Optional:    true,
+				ElementType: types.StringType,
+			},
+			"trusted_interfaces": schema.ListAttribute{
+				MarkdownDescription: "Network interface names every node's firewall trusts fully, typically a CNI's " +
+					"host devices, `cilium_host` and `lxc+`, so traffic a CNI forwards through the host is classified " +
+					"as trusted on its way out. A trailing `+` matches an interface-name prefix on firewalld and " +
+					"nftables; ufw cannot match a prefix and skips such entries. All traffic arriving on a listed " +
+					"interface reaches the host unfiltered, so list only interfaces the cluster's own workloads " +
+					"sit behind.",
+				Optional:    true,
+				ElementType: types.StringType,
 			},
 			"package": schema.StringAttribute{
 				MarkdownDescription: "The distro package to install: a path to a `.tar.zst` built by " +
@@ -1245,11 +1267,13 @@ func clusterModelOf(model clusterResourceModel) clusterModel {
 	}
 
 	return clusterModel{
-		Name:         model.Name.ValueString(),
-		LoadBalancer: model.LoadBalancer.ValueString(),
-		Values:       model.Values.ValueString(),
-		Profiles:     profiles,
-		Hosts:        hosts,
+		Name:              model.Name.ValueString(),
+		LoadBalancer:      model.LoadBalancer.ValueString(),
+		TrustedSources:    model.TrustedSources,
+		TrustedInterfaces: model.TrustedInterfaces,
+		Values:            model.Values.ValueString(),
+		Profiles:          profiles,
+		Hosts:             hosts,
 	}
 }
 
