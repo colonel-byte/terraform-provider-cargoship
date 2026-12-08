@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.10.0...v0.11.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.45.0 to 0.46.0 ([#47](https://github.com/colonel-byte/terraform-provider-cargoship/issues/47))
+
+### Build
+
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 in the core group ([#46](https://github.com/colonel-byte/terraform-provider-cargoship/issues/46)) ([ef179c9](https://github.com/colonel-byte/terraform-provider-cargoship/commit/ef179c98b7280dd237dca18c173b7f56eb452c32))
+* **deps:** bump github.com/colonel-byte/cargoship from 0.45.0 to 0.46.0 ([#47](https://github.com/colonel-byte/terraform-provider-cargoship/issues/47)) ([24b30b3](https://github.com/colonel-byte/terraform-provider-cargoship/commit/24b30b3222d5c8774bbb281fde00f1a928d16cbe))
+* **deps:** bump github.com/zarf-dev/zarf from 1.0.1 to 1.1.0 ([#48](https://github.com/colonel-byte/terraform-provider-cargoship/issues/48)) ([54bdd11](https://github.com/colonel-byte/terraform-provider-cargoship/commit/54bdd119509b14845c3697af39ea78436b20daed))
+
 ## [0.10.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.9.0...v0.10.0) (2026-12-02)
 
 
