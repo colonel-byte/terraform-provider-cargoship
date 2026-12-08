@@ -333,6 +333,27 @@ func TestTranslateAllowsAProfileWithNoProfilesBlock(t *testing.T) {
 	}
 }
 
+// TestTranslateCarriesTrust covers the cluster-level firewall trust: the sources and interfaces
+// every node trusts, which land in .spec.config.trust.
+func TestTranslateCarriesTrust(t *testing.T) {
+	model := threeHosts()
+	model.TrustedSources = []string{"10.0.0.0/16", "10.1.2.2-10.1.2.150"}
+	model.TrustedInterfaces = []string{"cilium_host", "lxc+"}
+
+	cfg, err := translate(context.Background(), model)
+	if err != nil {
+		t.Fatalf("translate reported %v", err)
+	}
+
+	trust := cfg.Spec.Config.Trust
+	if len(trust.Sources) != 2 || trust.Sources[0] != "10.0.0.0/16" {
+		t.Errorf("the trusted sources are %+v", trust.Sources)
+	}
+	if len(trust.Interfaces) != 2 || trust.Interfaces[1] != "lxc+" {
+		t.Errorf("the trusted interfaces are %+v", trust.Interfaces)
+	}
+}
+
 // TestTranslateCarriesHostOverrides covers the per-host half, which is what the Ansible fleet
 // example sets in host_vars: this node's own labels and taints, its environment, its ports, and
 // the bastion it is reached through.
