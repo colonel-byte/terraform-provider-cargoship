@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.12.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.11.0...v0.12.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.46.0 to 0.47.0 ([#50](https://github.com/colonel-byte/terraform-provider-cargoship/issues/50))
+
+### Documentation
+
+* **agents:** add AGENTS.md and a pull request template ([#51](https://github.com/colonel-byte/terraform-provider-cargoship/issues/51)) ([95c11ad](https://github.com/colonel-byte/terraform-provider-cargoship/commit/95c11ade7d08201188932572bbad836c492700b9))
+
+
+### Build
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.46.0 to 0.47.0 ([#50](https://github.com/colonel-byte/terraform-provider-cargoship/issues/50)) ([5965116](https://github.com/colonel-byte/terraform-provider-cargoship/commit/5965116adbc680a00e2297a5b7bee0262dfdedc8))
+
 ## [0.11.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
