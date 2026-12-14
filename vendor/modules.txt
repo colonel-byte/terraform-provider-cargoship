@@ -196,7 +196,7 @@ github.com/cloudflare/circl/sign/slhdsa
 github.com/cloudflare/circl/simd/keccakf1600
 github.com/cloudflare/circl/xof
 github.com/cloudflare/circl/xof/k12
-# github.com/colonel-byte/cargoship v0.47.0
+# github.com/colonel-byte/cargoship v0.47.1
 ## explicit; go 1.27.4
 github.com/colonel-byte/cargoship/api
 github.com/colonel-byte/cargoship/api/colonel-byte.dev/v1alpha1
@@ -295,7 +295,7 @@ github.com/docker/cli/cli/config/configfile
 github.com/docker/cli/cli/config/credentials
 github.com/docker/cli/cli/config/memorystore
 github.com/docker/cli/cli/config/types
-# github.com/docker/docker-credential-helpers v0.9.13
+# github.com/docker/docker-credential-helpers v0.9.14
 ## explicit; go 1.21
 github.com/docker/docker-credential-helpers/client
 github.com/docker/docker-credential-helpers/credentials
@@ -555,8 +555,8 @@ github.com/golang/protobuf/ptypes/empty
 # github.com/golang/snappy v1.0.0
 ## explicit
 github.com/golang/snappy
-# github.com/google/certificate-transparency-go v1.4.0
-## explicit; go 1.24.0
+# github.com/google/certificate-transparency-go v1.5.0
+## explicit; go 1.26.6
 github.com/google/certificate-transparency-go
 github.com/google/certificate-transparency-go/asn1
 github.com/google/certificate-transparency-go/client
@@ -711,7 +711,7 @@ github.com/hashicorp/terraform-svchost
 # github.com/hashicorp/yamux v0.1.2
 ## explicit; go 1.20
 github.com/hashicorp/yamux
-# github.com/huandu/xstrings v1.6.7
+# github.com/huandu/xstrings v1.6.8
 ## explicit; go 1.12
 github.com/huandu/xstrings
 # github.com/in-toto/attestation v1.2.0
@@ -861,8 +861,8 @@ github.com/klauspost/cpuid/v2/topology
 # github.com/klauspost/pgzip v1.3.0
 ## explicit; go 1.25
 github.com/klauspost/pgzip
-# github.com/lithammer/fuzzysearch v1.1.8
-## explicit; go 1.15
+# github.com/lithammer/fuzzysearch v1.1.9
+## explicit; go 1.26.0
 github.com/lithammer/fuzzysearch/fuzzy
 # github.com/masterzen/simplexml v0.0.0-20190410153822-31eea3082786
 ## explicit
@@ -877,7 +877,7 @@ github.com/mattn/go-colorable
 # github.com/mattn/go-isatty v0.0.24
 ## explicit; go 1.20
 github.com/mattn/go-isatty
-# github.com/mattn/go-runewidth v0.0.31
+# github.com/mattn/go-runewidth v0.0.32
 ## explicit; go 1.23
 github.com/mattn/go-runewidth
 # github.com/mholt/archives v0.1.5
@@ -987,7 +987,7 @@ github.com/pmezard/go-difflib/difflib
 github.com/pterm/pterm
 github.com/pterm/pterm/internal
 github.com/pterm/pterm/internal/color
-# github.com/sassoftware/relic/v8 v8.3.0
+# github.com/sassoftware/relic/v8 v8.3.1
 ## explicit; go 1.26.0
 github.com/sassoftware/relic/v8/lib/pkcs7
 github.com/sassoftware/relic/v8/lib/x509tools
@@ -1028,7 +1028,7 @@ github.com/sigstore/cosign/v3/pkg/oci/remote
 github.com/sigstore/cosign/v3/pkg/oci/signed
 github.com/sigstore/cosign/v3/pkg/oci/static
 github.com/sigstore/cosign/v3/pkg/types
-# github.com/sigstore/protobuf-specs v0.5.3-0.20261203203448-755809c7f712
+# github.com/sigstore/protobuf-specs v0.5.3-0.20261208155605-835da66e062c
 ## explicit; go 1.23
 github.com/sigstore/protobuf-specs/gen/pb-go/bundle/v1
 github.com/sigstore/protobuf-specs/gen/pb-go/bundle/v2
@@ -1330,7 +1330,7 @@ go.yaml.in/yaml/v3
 # go4.org v0.0.0-20261028031214-ed6929a230fe
 ## explicit; go 1.24.0
 go4.org/readerutil
-# golang.org/x/crypto v0.60.0
+# golang.org/x/crypto v0.61.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/argon2
 golang.org/x/crypto/bcrypt
@@ -1343,7 +1343,6 @@ golang.org/x/crypto/chacha20poly1305
 golang.org/x/crypto/cryptobyte
 golang.org/x/crypto/cryptobyte/asn1
 golang.org/x/crypto/curve25519
-golang.org/x/crypto/ed25519
 golang.org/x/crypto/hkdf
 golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
@@ -1357,11 +1356,12 @@ golang.org/x/crypto/ssh
 golang.org/x/crypto/ssh/agent
 golang.org/x/crypto/ssh/internal/bcrypt_pbkdf
 golang.org/x/crypto/ssh/knownhosts
-# golang.org/x/mod v0.43.0
+# golang.org/x/mod v0.44.0
 ## explicit; go 1.26.0
 golang.org/x/mod/semver
 golang.org/x/mod/sumdb/note
-# golang.org/x/net v0.63.0
+golang.org/x/mod/sumdb/tlog
+# golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/context
 golang.org/x/net/html
@@ -1386,17 +1386,17 @@ golang.org/x/oauth2/internal
 golang.org/x/sync/errgroup
 golang.org/x/sync/semaphore
 golang.org/x/sync/singleflight
-# golang.org/x/sys v0.50.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/execabs
 golang.org/x/sys/plan9
 golang.org/x/sys/unix
 golang.org/x/sys/windows
-# golang.org/x/term v0.48.0
+# golang.org/x/term v0.49.0
 ## explicit; go 1.26.0
 golang.org/x/term
-# golang.org/x/text v0.44.0
+# golang.org/x/text v0.45.0
 ## explicit; go 1.26.0
 golang.org/x/text/cases
 golang.org/x/text/currency
@@ -1427,15 +1427,15 @@ golang.org/x/text/unicode/norm
 # golang.org/x/time v0.16.0
 ## explicit; go 1.26.0
 golang.org/x/time/rate
-# google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972
+# google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb
 ## explicit; go 1.26.0
 google.golang.org/genproto/googleapis/api
 google.golang.org/genproto/googleapis/api/annotations
 google.golang.org/genproto/googleapis/api/httpbody
-# google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972
+# google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb
 ## explicit; go 1.26.0
 google.golang.org/genproto/googleapis/rpc/status
-# google.golang.org/grpc v1.85.0
+# google.golang.org/grpc v1.85.1
 ## explicit; go 1.26.0
 google.golang.org/grpc
 google.golang.org/grpc/attributes
@@ -1562,7 +1562,7 @@ gopkg.in/yaml.v2
 # gopkg.in/yaml.v3 v3.0.1
 ## explicit
 gopkg.in/yaml.v3
-# k8s.io/apimachinery v0.37.3
+# k8s.io/apimachinery v0.37.4
 ## explicit; go 1.26.0
 k8s.io/apimachinery/pkg/api/errors
 k8s.io/apimachinery/pkg/api/meta
@@ -1605,7 +1605,7 @@ k8s.io/apimachinery/pkg/util/yaml
 k8s.io/apimachinery/pkg/version
 k8s.io/apimachinery/pkg/watch
 k8s.io/apimachinery/third_party/forked/golang/reflect
-# k8s.io/client-go v0.37.3
+# k8s.io/client-go v0.37.4
 ## explicit; go 1.26.0
 k8s.io/client-go/dynamic
 k8s.io/client-go/features
@@ -1645,14 +1645,14 @@ k8s.io/klog/v2/textlogger
 # k8s.io/kube-openapi v0.0.0-20261124193638-7c5f465a2be7
 ## explicit; go 1.27.0
 k8s.io/kube-openapi/pkg/util
-# k8s.io/utils v0.0.0-20261203222508-229abab9d2c4
+# k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
 ## explicit; go 1.26
 k8s.io/utils/clock
 k8s.io/utils/dump
 k8s.io/utils/internal/third_party/forked/golang/net
 k8s.io/utils/net
 k8s.io/utils/ptr
-# oras.land/oras-go/v2 v2.7.0
+# oras.land/oras-go/v2 v2.7.1
 ## explicit; go 1.26.0
 oras.land/oras-go/v2
 oras.land/oras-go/v2/content
