@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.12.1](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.12.0...v0.12.1) (2026-12-18)
+
+
+### Build
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.0 to 0.47.1 ([#55](https://github.com/colonel-byte/terraform-provider-cargoship/issues/55)) ([c626cab](https://github.com/colonel-byte/terraform-provider-cargoship/commit/c626cab835e0ce339debef95cf14fe9310e4da8b))
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.1 to 0.47.2 ([#57](https://github.com/colonel-byte/terraform-provider-cargoship/issues/57)) ([b184c6b](https://github.com/colonel-byte/terraform-provider-cargoship/commit/b184c6b4cc8fc0237b76e87834b789b7f681d1ce))
+* **deps:** bump https://github.com/golangci/golangci-lint from v2.15.0 to 2.16.0 ([#53](https://github.com/colonel-byte/terraform-provider-cargoship/issues/53)) ([42edad7](https://github.com/colonel-byte/terraform-provider-cargoship/commit/42edad72e55e92149d133a3c0b1220a5141d3f74))
+* **deps:** bump the core group with 2 updates ([#54](https://github.com/colonel-byte/terraform-provider-cargoship/issues/54)) ([37a2449](https://github.com/colonel-byte/terraform-provider-cargoship/commit/37a2449d237890c7e63079e055b97bb6709763cb))
+* **deps:** bump the core group with 2 updates ([#58](https://github.com/colonel-byte/terraform-provider-cargoship/issues/58)) ([dc13744](https://github.com/colonel-byte/terraform-provider-cargoship/commit/dc1374472f589eedc4dda82caa225a0d5f2d7292))
+
 ## [0.12.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.11.0...v0.12.0) (2026-12-14)
 
 
