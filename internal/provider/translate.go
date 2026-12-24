@@ -24,6 +24,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -54,11 +55,13 @@ const (
 var hostRoles = []string{
 	// keep-sorted start
 	cluster.RoleController,
-	cluster.RoleControllerWorker,
-	cluster.RoleSingle,
 	cluster.RoleWorker,
 	// keep-sorted end
 }
+
+// legacyControllerRoles are names cargoship dropped in v0.49.0, both of which meant controller.
+// They stay accepted because Read and Delete translate saved state, which may still hold one.
+var legacyControllerRoles = []string{"controller+worker", "single"}
 
 // hostModel is one host block of a cargoship_cluster or cargoship_cluster_facts.
 //
@@ -275,8 +278,11 @@ func hostFrom(model hostModel) (*cluster.Host, error) {
 	if model.Address == "" {
 		return nil, fmt.Errorf("every host block needs an address")
 	}
+	if slices.Contains(legacyControllerRoles, model.Role) {
+		model.Role = cluster.RoleController
+	}
 	switch model.Role {
-	case cluster.RoleController, cluster.RoleControllerWorker, cluster.RoleSingle, cluster.RoleWorker:
+	case cluster.RoleController, cluster.RoleWorker:
 	case "":
 		return nil, fmt.Errorf("host %s has no role: one of %s", model.Address, strings.Join(hostRoles, ", "))
 	default:

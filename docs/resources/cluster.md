@@ -100,7 +100,7 @@ A host's own `node_labels`, `node_taints` and `ports` **replace** its profile's 
 Required:
 
 - `address` (String) The address or hostname cargoship opens an SSH connection to.
-- `role` (String) The host's role: one of `controller`, `controller+worker`, `single`, `worker`.
+- `role` (String) The host's role: one of `controller`, `worker`.
 
 Optional:
 

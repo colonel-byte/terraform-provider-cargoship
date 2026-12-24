@@ -211,6 +211,24 @@ func TestTranslateAcceptsEveryRole(t *testing.T) {
 	}
 }
 
+// TestTranslateMapsLegacyRolesToController keeps state written with a dropped role readable.
+func TestTranslateMapsLegacyRolesToController(t *testing.T) {
+	for _, role := range legacyControllerRoles {
+		t.Run(role, func(t *testing.T) {
+			model := threeHosts()
+			model.Hosts = model.Hosts[:1]
+			model.Hosts[0].Role = role
+			cfg, err := translate(context.Background(), model)
+			if err != nil {
+				t.Fatalf("translate refused the legacy role %q: %v", role, err)
+			}
+			if got := cfg.Spec.Hosts[0].Role; got != cluster.RoleController {
+				t.Errorf("role %q became %q, want %q", role, got, cluster.RoleController)
+			}
+		})
+	}
+}
+
 // profiledCluster is a fleet shaped the way the Ansible fleet example is: a control profile with
 // a port and a label, an infra profile with a taint, and one worker that selects infra while the
 // rest take the general profile.

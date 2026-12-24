@@ -9,7 +9,7 @@ Fixtures are covered separately, in [`e2e/AGENTS.md`](e2e/AGENTS.md).
 | Backend               | What provides the hosts                                 | Target                                      |
 | --------------------- | ------------------------------------------------------- | ------------------------------------------- |
 | `bootloose` (default) | privileged containers, several OS families              | `mage test:endToEndCluster`                 |
-| `microvm`             | Rocky 10 qemu VMs on this machine, one distribution     | `mage test:endToEndClusterVM`               |
+| `microvm`             | Rocky 10 and Rocky 9 qemu VMs here, one distribution    | `mage test:endToEndClusterVM`               |
 | `inventory`           | hosts that already exist, named by a `Cluster` document | `mage test:endToEndClusterInventory <path>` |
 
 `provision` in `backend_support_test.go` is the only place they differ. Everything downstream of the inventory it returns is identical, which is the point: a phase assertion cannot tell which backend it is running against, and should not.
@@ -20,7 +20,7 @@ Fixtures are covered separately, in [`e2e/AGENTS.md`](e2e/AGENTS.md).
 
 **The VM backend cannot reach the cluster API from the host.** The fleet's nodes sit on a private segment and only the leader's forwarded ports reach the machine, so `requireClusterAPI` skips every step that talks to Kubernetes: `80_KubeConfig`, `81_LabelNodes`, `ZZ1_ClusterHealthy`. A VM run proves the phases did their work over SSH; it proves nothing about what the API server then thought. Those paths need a reachable cluster - a `k3d` cluster is enough to exercise a client change on its own.
 
-**The VM backend runs one distribution.** Every family-routed branch that a mixed container fleet exercises - which phase claims which host, the `dnf` and `apt` splits - collapses to one answer. The two backends are additive, not alternatives.
+**The VM backend runs one distribution.** Every family-routed branch that a mixed container fleet exercises - which phase claims which host, the `dnf` and `apt` splits - collapses to one answer. The two backends are additive, not alternatives. What it does vary is the release: the suite's fleet is a Rocky 10 controller, a Rocky 10 worker and a Rocky 9 worker, with the join walk adding a second Rocky 10 worker, so a per-release SELinux module is selected and loaded on two Enterprise Linux majors. Enterprise Linux 8 has no guest - it is near the end of its life - so an `el8` entry is covered by the selection unit tests and by nothing that installs it.
 
 **The external backend provisions nothing**, so the join walk is skipped. It also changes somebody's real hosts and does not change them back.
 
@@ -28,7 +28,7 @@ Fixtures are covered separately, in [`e2e/AGENTS.md`](e2e/AGENTS.md).
 
 `CARGOSHIP_E2E_DISTRO` picks it: `k3s` (the suite default), `rke2` (what `mage test:endToEndClusterVM` sets) or `upstream`. It is read by two maps that have to stay in step - `exampleDefinitions` in `cluster_lifecycle_test.go` for the package the walks install, and `exampleUpgradeDefinitions` in `upgrade_suite_test.go` for the one the upgrade walk moves to. Both are plain maps keyed by the same string, so a distro missing from either resolves to an empty path and the walk fails trying to package `""` rather than saying what is unset.
 
-**`upstream` does not complete yet.** It passes `dryrun` and gets through the upload phases, then fails at `Test_60_ConfigureEngine` on [#849](https://github.com/colonel-byte/cargoship/issues/849) - `ConfigPath()` is a directory for that distro and the assertion `cat`s it. That is a pre-existing defect in the distro interface, not a regression, and it is why `mage test:endToEndClusterVM` defaults to `rke2`.
+**`upstream` does not complete yet.** It passes `dryrun` and gets through the upload phases, then fails at `Test_60_ConfigureEngine` on [#849](https://github.com/colonel-byte/cargoship/issues/849) - `ConfigPath()` is a directory for that distro and the assertion `cat`s it. That is a defect in the distro interface, not a regression.
 
 **The upgrade walk is opt-in**, behind `CARGOSHIP_E2E_UPGRADE=1`. It gets through `Test_62_InitializeWorkers` and phase 66 completes, so a failure before that is worth reading as a defect rather than a known gap: [#850](https://github.com/colonel-byte/cargoship/issues/850) (the manifest keeping the previous engine's RPMs after an install consumes them, which failed `Test_59_BINUploadFiles` on every backend) and [#865](https://github.com/colonel-byte/cargoship/issues/865) (phase 66 draining a node by a name the cluster does not have) were both found here and are fixed. `Test_67_UpgradeWorkers`, `Test_71_EngineConfigSyncController` and `Test_72_EngineConfigSyncWorker` have not been exercised on any backend yet, so they are unproven rather than passing.
 
