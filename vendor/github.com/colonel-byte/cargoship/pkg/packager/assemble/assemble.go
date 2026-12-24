@@ -217,7 +217,8 @@ func AssembleDistro(ctx context.Context, d distro.Distro, distroPath string, opt
 
 	// Built across both lists before anything is staged, so that an archive several entries
 	// take members out of is fetched and decompressed once rather than once per entry.
-	extractor := newArchiveExtractor(buildPath, d.Spec.Config.Files, d.Spec.Config.OS.Files)
+	moduleFiles := distro.SELinuxModuleFiles(d.Spec.Config.OS.SELinux.Modules)
+	extractor := newArchiveExtractor(buildPath, d.Spec.Config.Files, d.Spec.Config.OS.Files, moduleFiles)
 	defer func() {
 		err = errors.Join(err, extractor.cleanup())
 	}()
@@ -239,6 +240,20 @@ func AssembleDistro(ctx context.Context, d distro.Distro, distroPath string, opt
 		}
 		if provenance != nil {
 			pinOCISource(file, *provenance)
+			fileSources = append(fileSources, *provenance)
+		}
+	}
+
+	// A sourced policy module is staged like a file and uploaded by PrepareSelinuxPolicy, not by a file phase.
+	for moduleIdx, file := range moduleFiles {
+		if file.Source == "" {
+			continue
+		}
+		provenance, err := fileGrabber(ctx, config.SELinuxDir, buildPath, distroPath, moduleIdx, *file, opts.FileOverrides, opts.ContentStore, opts.ociOptions(), extractor)
+		if err != nil {
+			return nil, fmt.Errorf("unable to stage selinux module %d (%s): %w", moduleIdx, file.Name, err)
+		}
+		if provenance != nil {
 			fileSources = append(fileSources, *provenance)
 		}
 	}
@@ -296,6 +311,14 @@ func AssembleDistro(ctx context.Context, d distro.Distro, distroPath string, opt
 
 	if err := runCreateActions(ctx, distroPath, onCreate.Defaults, onCreate.After, values, varCfg); err != nil {
 		return nil, fmt.Errorf("unable to run component after action: %w", err)
+	}
+
+	// Scratch files under buildPath are not part of the package, so they go before it is checksummed.
+	if err := errors.Join(
+		extractor.cleanup(),
+		os.RemoveAll(filepath.Join(buildPath, config.ImagesDir, layout.IngestDir)),
+	); err != nil {
+		return nil, err
 	}
 
 	checksumContent, checksumSha, err := getChecksum(buildPath)
