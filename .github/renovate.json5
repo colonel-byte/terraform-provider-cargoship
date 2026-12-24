@@ -1,0 +1,186 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    // Keep `uses:` pinned to a commit SHA with the tag in a trailing comment.
+    "helpers:pinGitHubActionDigests",
+  ],
+
+  reviewers: [
+    "team:maintainers",
+  ],
+
+  // PR titles must pass .github/workflows/commitlint.yaml, so do not rely on auto-detection.
+  semanticCommits: "enabled",
+
+  ignoreUnstable: false,
+  separateMajorMinor: false,
+  dependencyDashboard: {
+    "enabled": true,
+    "autoclose": false,
+    "title": "Dependency Dashboard",
+    "header": "This issue lists Renovate updates and detected dependencies.",
+    "osvVulnerabilitySummary": "unresolved",
+    "reportAbandonment": true,
+    "pinned": false,
+    "customize": {}
+  },
+
+  // Stated so a preset added to `extends` cannot quietly turn it on.
+  automerge: false,
+
+  // `0` is unlimited; the grouping rules below are what keep the count sane.
+  prConcurrentLimit: 0,
+  prHourlyLimit: 0,
+  branchConcurrentLimit: 0,
+
+  // Commit through the GitHub API, so commits are attributed to the app and signed by GitHub.
+  platformCommit: "enabled",
+
+  // Off by default in Renovate; scan-lint.yaml also reads its golangci-lint version from there.
+  "pre-commit": {
+    enabled: true,
+  },
+
+  // Weekly refresh of the transitive packages in .github/commitlint/package-lock.json.
+  lockFileMaintenance: {
+    enabled: true,
+    addLabels: [
+      "renovate/npm",
+    ],
+  },
+
+  // Rules apply in order and the last match wins.
+  packageRules: [
+    {
+      matchManagers: ["github-actions"],
+      addLabels: [
+        "renovate/action",
+      ],
+    },
+    {
+      matchManagers: ["pre-commit"],
+      addLabels: [
+        "renovate/pre-commit",
+      ],
+      groupName: "pre-commit hooks",
+      groupSlug: "all-pre-commit",
+    },
+    // The two commitlint packages share a version, so they move together. Matched by name so
+    // lock file maintenance, which has no package name, keeps its own PR.
+    {
+      matchManagers: ["npm"],
+      matchPackageNames: ["@commitlint/**"],
+      addLabels: [
+        "renovate/npm",
+      ],
+      groupName: "commitlint",
+      groupSlug: "commitlint",
+    },
+    // One PR per module, unless a named family below claims it.
+    {
+      matchManagers: ["gomod"],
+      addLabels: [
+        "renovate/gomod",
+      ],
+      groupName: null,
+    },
+    // gomod leaves `// indirect` requirements alone by default.
+    {
+      matchManagers: ["gomod"],
+      matchDepTypes: ["indirect"],
+      enabled: true,
+    },
+    // An indirect major arrives when a direct dependency asks for it, and Renovate's guesses
+    // at one are mostly false: it falls back to repository tags when `module/vN` is missing.
+    {
+      matchManagers: ["gomod"],
+      matchDepTypes: ["indirect"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: [
+        "k8s.io/**",
+        "sigs.k8s.io/**",
+      ],
+      groupName: "k8s",
+      groupSlug: "k8s",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["golang.org/x/**"],
+      groupName: "golang",
+      groupSlug: "golang",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["github.com/go-openapi/**"],
+      groupName: "openapi",
+      groupSlug: "openapi",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["github.com/Azure/**"],
+      groupName: "azure",
+      groupSlug: "azure",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: [
+        "github.com/google/**",
+        "google.golang.org/**",
+      ],
+      groupName: "google",
+      groupSlug: "google",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["github.com/sigstore/**"],
+      groupName: "sigstore",
+      groupSlug: "sigstore",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["github.com/hashicorp/**"],
+      groupName: "hashicorp",
+      groupSlug: "hashicorp",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: ["go.opentelemetry.io/**"],
+      groupName: "opentelemetry",
+      groupSlug: "opentelemetry",
+    },
+    {
+      matchManagers: ["gomod"],
+      matchPackageNames: [
+        "github.com/containerd/**",
+        "github.com/docker/**",
+        "github.com/moby/**",
+        "github.com/opencontainers/**",
+      ],
+      groupName: "containers",
+      groupSlug: "containers",
+    },
+    // A pseudo-version digest bump is a jump to an arbitrary upstream commit; tidy raises these.
+    {
+      matchManagers: ["gomod"],
+      matchUpdateTypes: ["digest"],
+      enabled: false,
+    },
+    // The Go language version is a decision, not a dependency update.
+    {
+      matchManagers: ["gomod"],
+      matchDepTypes: ["golang", "toolchain"],
+      enabled: false,
+    },
+  ],
+
+  // `gomodUpdateImportPaths` is deliberately absent: it loads the package graph against a
+  // vendor/ that is not regenerated yet and fails. Rewrite a direct major's imports by hand.
+  postUpdateOptions: [
+    "gomodTidy",
+  ],
+}
