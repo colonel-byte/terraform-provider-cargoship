@@ -31,7 +31,7 @@ A module takes a fleet and settings and knows nothing about which cluster it is 
 | Inventory | What it is                                                                                 |
 | :-------- | :----------------------------------------------------------------------------------------- |
 | `bubbles` | Four nodes, two controllers, labelled and firewalled. The shape a real cluster has         |
-| `staging` | One node carrying both roles, through the `single` role. The cheapest thing to try against |
+| `staging` | One `controller` node, which runs workloads as well. The cheapest thing to try against     |
 
 `bubbles` is also where the profiles are: `control` carries a label, a port and `concurrency = "1"` so controllers come up one at a time; `infra` carries a taint and a firewall rule; `general` carries nothing and exists so every host names a profile the map defines. One worker selects `infra` and adds its own label and second interface, and one sits behind a jump host. [opentofu-terragrunt](../../docs/guides/opentofu-terragrunt.md) covers which of those replace a profile's values and which are unioned with them.
 

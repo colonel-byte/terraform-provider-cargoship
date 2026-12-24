@@ -48,10 +48,6 @@ import (
 const (
 	// RoleController marks a host as a control-plane node.
 	RoleController = "controller"
-	// RoleControllerWorker marks a host as both a control-plane node and a worker node.
-	RoleControllerWorker = "controller+worker"
-	// RoleSingle marks a host as a single-node cluster: both control plane and worker on one host.
-	RoleSingle = "single"
 	// RoleWorker marks a host as a worker node.
 	RoleWorker = "worker"
 )
@@ -239,6 +235,8 @@ type HostMetadata struct {
 	Arch string
 	// BinaryTempFile lists temporary paths on the host cargoship uses to stage the engine binary during install.
 	BinaryTempFile []string
+	// CreatedDirs lists the topmost directory of each chain cargoship created on this host during the current run, so they can be relabeled on an SELinux host.
+	CreatedDirs []string
 	// DistroVersion is the version of the distro engine detected on the host.
 	DistroVersion string
 	// EngineUploaded indicates whether cargoship has already uploaded the distro engine binary to the host.
@@ -261,6 +259,8 @@ type HostMetadata struct {
 	NeedsUpgrade bool
 	// NewConfig is the engine configuration cargoship will write to the host.
 	NewConfig string
+	// OSID is the ID the host's os-release reported, before DetectOS fell back to an ID_LIKE word.
+	OSID string
 	// Ready indicates whether the distro service is up and running.
 	Ready bool
 	// UploadedFiles lists "category\tpath" entries cargoship uploaded to this host during the
@@ -521,9 +521,9 @@ func (h *Host) EnableService(ctx context.Context, name string) error {
 	return svc.Enable(ctx)
 }
 
-// IsController returns true for the controller, controller+worker, and single roles.
+// IsController returns true for the controller role.
 func (h *Host) IsController() bool {
-	return h.Role == RoleController || h.Role == RoleControllerWorker || h.Role == RoleSingle
+	return h.Role == RoleController
 }
 
 // Address returns the address rig is connected to for this host, or the empty string for a host
