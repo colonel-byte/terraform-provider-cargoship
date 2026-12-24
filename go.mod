@@ -99,7 +99,7 @@ require (
 	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
 	github.com/go-openapi/validate v1.0.6 // indirect
 	github.com/go-sprout/sprout v1.1.2 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/gofrs/uuid v4.4.0+incompatible // indirect
 	github.com/golang-cz/devslog v0.0.17 // indirect
 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
