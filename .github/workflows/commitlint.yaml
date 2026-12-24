@@ -35,10 +35,18 @@ jobs:
       # are squash-merged and the title becomes the final commit message.
       # wagoid/commitlint-github-action lints commit messages instead, so it is not a
       # drop-in replacement for this step.
+      #
+      # A bot cannot shorten a long module path, so any `*[bot]` author gets the config without
+      # header-max-length. Matched on the suffix because Renovate runs as our own GitHub App.
       - name: Lint PR title
         working-directory: .github/commitlint
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
-          echo "$PR_TITLE" | npx commitlint --config .commitlintrc.yaml
+          config=.commitlintrc.yaml
+          case "${PR_AUTHOR}" in
+            *'[bot]') config=.commitlintrc.bot.yaml ;;
+          esac
+          echo "$PR_TITLE" | npx commitlint --config "${config}"

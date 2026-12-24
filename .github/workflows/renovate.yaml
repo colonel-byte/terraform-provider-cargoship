@@ -1,0 +1,76 @@
+---
+name: Renovate
+
+on:
+  schedule:
+    # Off the top of the hour, when GitHub is most likely to drop scheduled runs.
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: Renovate log level
+        type: choice
+        default: info
+        options:
+          - info
+          - debug
+      dryRun:
+        description: Resolve updates and log them without opening anything
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - .github/renovate.json5
+      - .github/workflows/renovate.yaml
+
+# No write anywhere: Renovate is handed the app token minted below and does every write
+# with that, so GITHUB_TOKEN is only along for the ride.
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      # The same app as release-please. Its installation needs write on Contents, Pull requests,
+      # Issues (dashboard), Workflows (action pins) and Commit statuses, and read on Checks.
+      - name: Get Renovate token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_SECRET }}
+
+      # Cache entries are immutable, so each run writes a new key and restores the newest one.
+      - name: Restore Renovate cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/renovate/cache
+          key: renovate-cache-${{ github.run_id }}
+          restore-keys: |
+            renovate-cache-
+
+      # The cache is restored as the runner user, but the Renovate container runs as another.
+      - name: Make the restored cache writable by the container user
+        run: |
+          mkdir -p /tmp/renovate
+          sudo chmod -R a+rwX /tmp/renovate
+
+      - name: Run Renovate
+        uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_DRY_RUN: ${{ inputs.dryRun == true && 'full' || '' }}
+          # Cached pull request state goes stale on merge and aborts every following run.
+          RENOVATE_REPOSITORY_CACHE: disabled
+          # Must agree with the cached path above.
+          RENOVATE_BASE_DIR: /tmp/renovate
+          LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
