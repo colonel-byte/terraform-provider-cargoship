@@ -103,7 +103,6 @@
       matchManagers: ["gomod"],
       matchPackageNames: [
         "k8s.io/**",
-        "sigs.k8s.io/**",
       ],
       groupName: "k8s",
       groupSlug: "k8s",
