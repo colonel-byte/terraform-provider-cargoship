@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.13.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.12.0...v0.13.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.4 to 0.49.4 ([#65](https://github.com/colonel-byte/terraform-provider-cargoship/issues/65))
+
+### Miscellaneous
+
+* **deps:** update commitlint to v21.3.0 ([#71](https://github.com/colonel-byte/terraform-provider-cargoship/issues/71)) ([c74867a](https://github.com/colonel-byte/terraform-provider-cargoship/commit/c74867ab90d21fbc38c19e806267e66aeb6c3ddd))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.1 ([#72](https://github.com/colonel-byte/terraform-provider-cargoship/issues/72)) ([5dc9f62](https://github.com/colonel-byte/terraform-provider-cargoship/commit/5dc9f6239a376d9f017a9596602ef74e3bd6f9aa))
+* **deps:** update module github.com/hashicorp/terraform-registry-address to v0.5.1 ([#67](https://github.com/colonel-byte/terraform-provider-cargoship/issues/67)) ([6890112](https://github.com/colonel-byte/terraform-provider-cargoship/commit/68901128559ecf7a0f8733a2d7a1324d72856405))
+
+
+### CI/CD
+
+* replace dependabot with renovate ([#63](https://github.com/colonel-byte/terraform-provider-cargoship/issues/63)) ([ba43d68](https://github.com/colonel-byte/terraform-provider-cargoship/commit/ba43d6803b5ecc12e2ba3b7907cfd5a495d1d771))
+
+
+### Build
+
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.0 to 0.47.1 ([#55](https://github.com/colonel-byte/terraform-provider-cargoship/issues/55)) ([c626cab](https://github.com/colonel-byte/terraform-provider-cargoship/commit/c626cab835e0ce339debef95cf14fe9310e4da8b))
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.1 to 0.47.2 ([#57](https://github.com/colonel-byte/terraform-provider-cargoship/issues/57)) ([b184c6b](https://github.com/colonel-byte/terraform-provider-cargoship/commit/b184c6b4cc8fc0237b76e87834b789b7f681d1ce))
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.2 to 0.47.4 ([#59](https://github.com/colonel-byte/terraform-provider-cargoship/issues/59)) ([2f162f6](https://github.com/colonel-byte/terraform-provider-cargoship/commit/2f162f645712f61699886ff8ddd3520b94acfff3))
+* **deps:** bump github.com/colonel-byte/cargoship from 0.47.4 to 0.49.4 ([#65](https://github.com/colonel-byte/terraform-provider-cargoship/issues/65)) ([700485f](https://github.com/colonel-byte/terraform-provider-cargoship/commit/700485f2874f709ed9af234eabe24da474b339ef))
+* **deps:** bump github.com/zarf-dev/zarf from 1.1.0 to 1.2.0 ([#60](https://github.com/colonel-byte/terraform-provider-cargoship/issues/60)) ([477b6d5](https://github.com/colonel-byte/terraform-provider-cargoship/commit/477b6d5088067b7f0436750f0539995e8064714b))
+* **deps:** bump https://github.com/golangci/golangci-lint from v2.15.0 to 2.16.0 ([#53](https://github.com/colonel-byte/terraform-provider-cargoship/issues/53)) ([42edad7](https://github.com/colonel-byte/terraform-provider-cargoship/commit/42edad72e55e92149d133a3c0b1220a5141d3f74))
+* **deps:** bump j178/prek-action from 3.1.2 to 3.1.3 in the core group ([#62](https://github.com/colonel-byte/terraform-provider-cargoship/issues/62)) ([8953c95](https://github.com/colonel-byte/terraform-provider-cargoship/commit/8953c952614308604e45bf9a2acf98598341d94f))
+* **deps:** bump the core group with 2 updates ([#54](https://github.com/colonel-byte/terraform-provider-cargoship/issues/54)) ([37a2449](https://github.com/colonel-byte/terraform-provider-cargoship/commit/37a2449d237890c7e63079e055b97bb6709763cb))
+* **deps:** bump the core group with 2 updates ([#58](https://github.com/colonel-byte/terraform-provider-cargoship/issues/58)) ([dc13744](https://github.com/colonel-byte/terraform-provider-cargoship/commit/dc1374472f589eedc4dda82caa225a0d5f2d7292))
+* **deps:** bump the core group with 3 updates ([#61](https://github.com/colonel-byte/terraform-provider-cargoship/issues/61)) ([cbd72e3](https://github.com/colonel-byte/terraform-provider-cargoship/commit/cbd72e38e38916ea347f9f4201bcc90c623dca08))
+
 ## [0.12.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.11.0...v0.12.0) (2026-12-14)
 
 
