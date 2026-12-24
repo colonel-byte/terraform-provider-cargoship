@@ -51,8 +51,8 @@ repos:
     rev: v2.16.0
     hooks:
       - id: golangci-lint
-        language_version: "1.27.3"
+        language_version: "1.27.4"
         exclude: vendor/.*
       - id: golangci-lint-config-verify
-        language_version: "1.27.3"
+        language_version: "1.27.4"
         exclude: vendor/.*
