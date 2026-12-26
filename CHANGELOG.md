@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.13.1](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.13.0...v0.13.1) (2026-12-26)
+
+
+### Miscellaneous
+
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.2 ([#79](https://github.com/colonel-byte/terraform-provider-cargoship/issues/79)) ([b31e229](https://github.com/colonel-byte/terraform-provider-cargoship/commit/b31e229f1f77520835dab135e2c86feb61183e81))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#80](https://github.com/colonel-byte/terraform-provider-cargoship/issues/80)) ([e041fab](https://github.com/colonel-byte/terraform-provider-cargoship/commit/e041fab06e33bfce44a5d27ed35e0cb58dd4eb06))
+* **deps:** update module github.com/go-openapi/errors to v0.23.0 ([#70](https://github.com/colonel-byte/terraform-provider-cargoship/issues/70)) ([4b9104e](https://github.com/colonel-byte/terraform-provider-cargoship/commit/4b9104ea3fb71333076009026e9a96709fa9faab))
+* **deps:** update module github.com/huandu/xstrings to v1.7.0 ([#81](https://github.com/colonel-byte/terraform-provider-cargoship/issues/81)) ([8ea5018](https://github.com/colonel-byte/terraform-provider-cargoship/commit/8ea501833afc4aa072396343a40ec738207f3a87))
+
 ## [0.13.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.12.0...v0.13.0) (2026-12-24)
 
 
