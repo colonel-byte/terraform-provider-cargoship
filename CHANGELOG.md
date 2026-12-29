@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.13.1](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.13.0...v0.13.1) (2026-12-29)
+
+
+### Miscellaneous
+
+* **deps:** lock file maintenance ([#92](https://github.com/colonel-byte/terraform-provider-cargoship/issues/92)) ([e8b1812](https://github.com/colonel-byte/terraform-provider-cargoship/commit/e8b18129646a2e08f30d7cfdde87ac1bc2ba822f))
+* **deps:** update module dario.cat/mergo to v1.1.0 ([#84](https://github.com/colonel-byte/terraform-provider-cargoship/issues/84)) ([e2b69b7](https://github.com/colonel-byte/terraform-provider-cargoship/commit/e2b69b701a688b5fc46fe8bee525e91c89945137))
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.6 ([#82](https://github.com/colonel-byte/terraform-provider-cargoship/issues/82)) ([babe23d](https://github.com/colonel-byte/terraform-provider-cargoship/commit/babe23d30b4532f67dd831356d05dfac1bb62146))
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.7 ([#83](https://github.com/colonel-byte/terraform-provider-cargoship/issues/83)) ([de0106d](https://github.com/colonel-byte/terraform-provider-cargoship/commit/de0106d80239b5def6ed8aabeccc6af96f52b66e))
+* **deps:** update module github.com/buger/jsonparser to v1.8.0 ([#87](https://github.com/colonel-byte/terraform-provider-cargoship/issues/87)) ([6dcf05d](https://github.com/colonel-byte/terraform-provider-cargoship/commit/6dcf05d1bb59a042e29ecee9d50a2a02a31a3847))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.2 ([#79](https://github.com/colonel-byte/terraform-provider-cargoship/issues/79)) ([b31e229](https://github.com/colonel-byte/terraform-provider-cargoship/commit/b31e229f1f77520835dab135e2c86feb61183e81))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#80](https://github.com/colonel-byte/terraform-provider-cargoship/issues/80)) ([e041fab](https://github.com/colonel-byte/terraform-provider-cargoship/commit/e041fab06e33bfce44a5d27ed35e0cb58dd4eb06))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.4 ([#86](https://github.com/colonel-byte/terraform-provider-cargoship/issues/86)) ([a4cb5be](https://github.com/colonel-byte/terraform-provider-cargoship/commit/a4cb5be03a1114a455a62559508a46d42346668c))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.5 ([#90](https://github.com/colonel-byte/terraform-provider-cargoship/issues/90)) ([71b0b89](https://github.com/colonel-byte/terraform-provider-cargoship/commit/71b0b89f0a764e99ab60c7b54f15c354930dc832))
+* **deps:** update module github.com/go-openapi/analysis to v1.1.0 ([#85](https://github.com/colonel-byte/terraform-provider-cargoship/issues/85)) ([ca0a4d8](https://github.com/colonel-byte/terraform-provider-cargoship/commit/ca0a4d8b2fd35a7da000da8af62e50295922e9da))
+* **deps:** update module github.com/go-openapi/errors to v0.23.0 ([#70](https://github.com/colonel-byte/terraform-provider-cargoship/issues/70)) ([4b9104e](https://github.com/colonel-byte/terraform-provider-cargoship/commit/4b9104ea3fb71333076009026e9a96709fa9faab))
+* **deps:** update module github.com/go-openapi/validate to v1.2.0 ([#91](https://github.com/colonel-byte/terraform-provider-cargoship/issues/91)) ([4eaf115](https://github.com/colonel-byte/terraform-provider-cargoship/commit/4eaf11543e3ccbe77b60699afba51aa91a5cc761))
+* **deps:** update module github.com/huandu/xstrings to v1.7.0 ([#81](https://github.com/colonel-byte/terraform-provider-cargoship/issues/81)) ([8ea5018](https://github.com/colonel-byte/terraform-provider-cargoship/commit/8ea501833afc4aa072396343a40ec738207f3a87))
+* **deps:** update module github.com/huandu/xstrings to v1.7.2 ([#93](https://github.com/colonel-byte/terraform-provider-cargoship/issues/93)) ([b918fa0](https://github.com/colonel-byte/terraform-provider-cargoship/commit/b918fa0a2f6990bbfcc690d5ba083b5e345156fa))
+* **deps:** update module github.com/huandu/xstrings to v1.8.1 ([#96](https://github.com/colonel-byte/terraform-provider-cargoship/issues/96)) ([406819f](https://github.com/colonel-byte/terraform-provider-cargoship/commit/406819f5ef16a44bef654edc4f04585c88edd0cc))
+* **deps:** update module github.com/nwaples/rardecode/v2 to v2.4.7 ([#95](https://github.com/colonel-byte/terraform-provider-cargoship/issues/95)) ([2e58879](https://github.com/colonel-byte/terraform-provider-cargoship/commit/2e58879631fa089549ed3fc5feb2a11ba1c32685))
+* **deps:** update openapi ([#88](https://github.com/colonel-byte/terraform-provider-cargoship/issues/88)) ([a276491](https://github.com/colonel-byte/terraform-provider-cargoship/commit/a27649193a59beac555a8e3047290e7689947d3d))
+* **deps:** update openapi ([#94](https://github.com/colonel-byte/terraform-provider-cargoship/issues/94)) ([1bed418](https://github.com/colonel-byte/terraform-provider-cargoship/commit/1bed4189ac14c8f06aa72797120721dfc201bd3f))
+
+
+### CI/CD
+
+* ignore vendor in prek ([#89](https://github.com/colonel-byte/terraform-provider-cargoship/issues/89)) ([8f45f7c](https://github.com/colonel-byte/terraform-provider-cargoship/commit/8f45f7c25612bf376a888dc8dbba4608f2d5d439))
+
 ## [0.13.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.12.0...v0.13.0) (2026-12-24)
 
 
