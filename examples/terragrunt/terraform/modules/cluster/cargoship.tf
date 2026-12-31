@@ -34,6 +34,9 @@ resource "cargoship_cluster" "this" {
   allow_unmanaged_nodes = var.allow_unmanaged_nodes
   allow_downgrade       = var.allow_downgrade
   timeout               = var.timeout
+  upload_limit          = var.upload_limit
+  node_ready_interval   = var.node_ready_interval
+  node_ready_passes     = var.node_ready_passes
 
   # Off unless something consumes it. Any computed attribute lands in the state file whether or
   # not it is marked sensitive, and these credentials are cluster-admin. `cargoship install

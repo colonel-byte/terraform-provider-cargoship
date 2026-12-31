@@ -25,6 +25,7 @@ import (
 	"time"
 
 	"github.com/colonel-byte/cargoship/api/colonel-byte.dev/v1alpha1/cluster"
+	"github.com/colonel-byte/cargoship/pkg/phase"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	dschema "github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -134,6 +135,26 @@ func TestConvergePassesEveryOptionToTheApply(t *testing.T) {
 	}
 	if fake.applied == nil || !reflect.DeepEqual(*fake.applied, want) {
 		t.Errorf("the apply received %+v, want %+v", fake.applied, want)
+	}
+}
+
+// TestNodeReadyOf holds that an unset check keeps cargoship's defaults and a negative one is refused.
+func TestNodeReadyOf(t *testing.T) {
+	model := clusterModelFor()
+	if got, diag := nodeReadyOf(&model); diag != nil || got != (phase.NodeReady{}) {
+		t.Errorf("unset attributes gave %+v, %v, want the zero value", got, diag)
+	}
+
+	model.NodeReadyInterval = types.StringValue("5s")
+	model.NodeReadyPasses = types.Int64Value(2)
+	want := phase.NodeReady{Interval: 5 * time.Second, Passes: 2}
+	if got, diag := nodeReadyOf(&model); diag != nil || got != want {
+		t.Errorf("got %+v, %v, want %+v", got, diag, want)
+	}
+
+	model.NodeReadyPasses = types.Int64Value(-1)
+	if _, diag := nodeReadyOf(&model); diag == nil {
+		t.Error("a negative node_ready_passes was accepted")
 	}
 }
 

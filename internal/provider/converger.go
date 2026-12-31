@@ -32,6 +32,7 @@ import (
 	pkglayout "github.com/colonel-byte/cargoship/pkg/packager/layout"
 	"github.com/colonel-byte/cargoship/pkg/phase"
 	"github.com/colonel-byte/cargoship/pkg/riglogger"
+	"github.com/colonel-byte/cargoship/pkg/throttle"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/zarf-dev/zarf/src/pkg/logger"
 )
@@ -73,6 +74,10 @@ type applyOptions struct {
 	AllowDowngrade bool
 	// Timeout bounds each batch of hosts on a step, and the retry loops inside it.
 	Timeout time.Duration
+	// UploadLimit caps the bytes per second of file uploads across all hosts; nil is unlimited.
+	UploadLimit *throttle.Limiter
+	// NodeReady is how a restarted node has to look before the apply moves on to the next one.
+	NodeReady phase.NodeReady
 	// Kubeconfig asks for the cluster's admin credentials to be returned. Nothing is written to
 	// the machine running OpenTofu either way -- see rule 4 of docs/agent/choice-tofu-secrets.md
 	// for why they are not returned unless they are asked for.
@@ -327,6 +332,8 @@ func (c cargoshipConverger) Apply(ctx context.Context, cfg *cluster.Cluster, opt
 	manager.Distro = &layout.Distro
 	manager.Values = values
 	manager.TempDirectory = layout.DirPath()
+	manager.UploadLimit = opts.UploadLimit
+	manager.NodeReady = opts.NodeReady
 	if opts.Timeout > 0 {
 		manager.SetTimeout(opts.Timeout)
 	}
