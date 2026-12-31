@@ -309,35 +309,9 @@ func (c cargoshipConverger) Apply(ctx context.Context, cfg *cluster.Cluster, opt
 	result.DistroID = layout.Distro.Spec.Type
 	result.EngineVersion = layout.Distro.Spec.Version
 
-	overrides := []map[string]any{cfg.Spec.Config.Values}
-	if len(opts.ValuesFiles) > 0 {
-		fromFiles, err := helmvalues.LoadFiles(ctx, "", "", opts.ValuesFiles)
-		if err != nil {
-			return result, fmt.Errorf("unable to read values files: %w", err)
-		}
-		overrides = append(overrides, fromFiles)
-	}
-
-	values, err := layout.Values(ctx, overrides...)
+	manager, err := c.packageManager(ctx, cfg, layout, opts)
 	if err != nil {
 		return result, err
-	}
-	facts := pkglayout.ClusterFacts{LoadBalancer: cfg.Spec.Config.LoadBalancer}
-	if err := layout.ApplyValues(values, facts); err != nil {
-		return result, err
-	}
-	if err := layout.RenderFiles(ctx, values, facts); err != nil {
-		return result, err
-	}
-
-	manager := c.manager(cfg, layout.Distro.Spec.Type)
-	manager.Distro = &layout.Distro
-	manager.Values = values
-	manager.TempDirectory = layout.DirPath()
-	manager.UploadLimit = opts.UploadLimit
-	manager.NodeReady = opts.NodeReady
-	if opts.Timeout > 0 {
-		manager.SetTimeout(opts.Timeout)
 	}
 
 	apply, err := action.NewApply(action.ApplyOptions{
@@ -425,18 +399,57 @@ func (c cargoshipConverger) Teardown(ctx context.Context, cfg *cluster.Cluster, 
 	return reset.Run(ctx)
 }
 
+// packageManager resolves the package against the cluster and builds the manager an apply runs through.
+//
+// It goes through action.NewManager, which is what the CLI uses, so that a step cargoship adds to
+// resolving a package is not missed here. A copy of those steps written out in Apply went without
+// the chart gate, and a package's charts were then never delivered.
+func (c cargoshipConverger) packageManager(
+	ctx context.Context, cfg *cluster.Cluster, layout *pkglayout.DistroLayout, opts applyOptions,
+) (*phase.Manager, error) {
+	var overrides []map[string]any
+	if len(opts.ValuesFiles) > 0 {
+		fromFiles, err := helmvalues.LoadFiles(ctx, "", "", opts.ValuesFiles)
+		if err != nil {
+			return nil, fmt.Errorf("unable to read values files: %w", err)
+		}
+		overrides = append(overrides, fromFiles)
+	}
+
+	manager, err := action.NewManager(ctx, action.ManagerOptions{
+		Cluster:        *cfg,
+		Layout:         layout,
+		ValueOverrides: overrides,
+		Concurrency:    c.concurrency,
+		Timeout:        opts.Timeout,
+	})
+	if err != nil {
+		return nil, err
+	}
+	// NewManager holds a copy of the cluster, and the facts are read off cfg after the run.
+	manager.Config = cfg
+	manager.Writer = c.writer()
+	manager.UploadLimit = opts.UploadLimit
+	manager.NodeReady = opts.NodeReady
+	return manager, nil
+}
+
+// writer is where a phase's own progress writing goes, nowhere unless one was given.
+func (c cargoshipConverger) writer() io.Writer {
+	if c.out == nil {
+		return io.Discard
+	}
+	return c.out
+}
+
 // manager builds the phase.Manager every action here runs through, the way the CLI builds one.
 func (c cargoshipConverger) manager(cfg *cluster.Cluster, distroID string) *phase.Manager {
-	out := c.out
-	if out == nil {
-		out = io.Discard
-	}
 	return &phase.Manager{
 		Config:            cfg,
 		DistroID:          distroID,
 		Concurrency:       c.concurrency,
 		ConcurrentUploads: c.concurrency,
-		Writer:            out,
+		Writer:            c.writer(),
 	}
 }
 
