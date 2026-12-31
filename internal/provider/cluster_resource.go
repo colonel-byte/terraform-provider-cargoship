@@ -21,6 +21,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/colonel-byte/cargoship/pkg/phase"
+	"github.com/colonel-byte/cargoship/pkg/throttle"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -78,6 +80,9 @@ type clusterResourceModel struct {
 	AllowUnmanagedNodes types.Bool   `tfsdk:"allow_unmanaged_nodes"`
 	AllowDowngrade      types.Bool   `tfsdk:"allow_downgrade"`
 	Timeout             types.String `tfsdk:"timeout"`
+	UploadLimit         types.String `tfsdk:"upload_limit"`
+	NodeReadyInterval   types.String `tfsdk:"node_ready_interval"`
+	NodeReadyPasses     types.Int64  `tfsdk:"node_ready_passes"`
 	ExportKubeconfig    types.Bool   `tfsdk:"export_kubeconfig"`
 	RetainOnDestroy     types.Bool   `tfsdk:"retain_on_destroy"`
 	NoDrainOnDestroy    types.Bool   `tfsdk:"no_drain_on_destroy"`
@@ -246,6 +251,21 @@ func (r *clusterResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					"duration (`60m`). The step is interrupted when it passes, so set it above the slowest step, " +
 					"an engine upgrade included. Uploads are not limited by it. When unset a step has no deadline " +
 					"and a retry loop gives up after 15 minutes.",
+				Optional: true,
+			},
+			"upload_limit": schema.StringAttribute{
+				MarkdownDescription: "The most an apply uploads per second, across all hosts together, as a size " +
+					"(`512KiB`, `4MiB`). Only file uploads count. Unlimited when unset.",
+				Optional: true,
+			},
+			"node_ready_interval": schema.StringAttribute{
+				MarkdownDescription: "The time between two checks that a restarted node is Ready, as a Go " +
+					"duration. Defaults to `10s`.",
+				Optional: true,
+			},
+			"node_ready_passes": schema.Int64Attribute{
+				MarkdownDescription: "How many checks in a row have to find a restarted node Ready before the " +
+					"apply moves on to the next one. Defaults to `3`.",
 				Optional: true,
 			},
 			"export_kubeconfig": schema.BoolAttribute{
@@ -554,6 +574,17 @@ func (r *clusterResource) converge(
 		return
 	}
 
+	uploadLimit, err := throttle.New(model.UploadLimit.ValueString())
+	if err != nil {
+		diags.AddAttributeError(path.Root("upload_limit"), "Invalid upload limit", err.Error())
+		return
+	}
+	nodeReady, diag := nodeReadyOf(model)
+	if diag != nil {
+		diags.Append(diag)
+		return
+	}
+
 	// Removals come first, and a removal that failed stops the run: converging on top of a
 	// half-removed cluster would report success over a node that is still joined.
 	if !r.reconcileRemovals(ctx, model, prior, timeout, diags, state) {
@@ -594,6 +625,8 @@ func (r *clusterResource) converge(
 		AllowUnmanagedNodes: model.AllowUnmanagedNodes.ValueBool(),
 		AllowDowngrade:      model.AllowDowngrade.ValueBool(),
 		Timeout:             timeout,
+		UploadLimit:         uploadLimit,
+		NodeReady:           nodeReady,
 		Kubeconfig:          model.ExportKubeconfig.ValueBool(),
 	})
 
@@ -956,6 +989,21 @@ func durationOf(value types.String, attribute string) (time.Duration, diag.Diagn
 		)
 	}
 	return parsed, nil
+}
+
+// nodeReadyOf reads the node_ready attributes, where a zero field means cargoship's default.
+func nodeReadyOf(model *clusterResourceModel) (phase.NodeReady, diag.Diagnostic) {
+	interval, d := durationOf(model.NodeReadyInterval, "node_ready_interval")
+	if d != nil {
+		return phase.NodeReady{}, d
+	}
+	passes := model.NodeReadyPasses.ValueInt64()
+	// A negative count would pass a node on its first check, ready or not.
+	if interval < 0 || passes < 0 {
+		return phase.NodeReady{}, diag.NewErrorDiagnostic("Invalid node readiness check",
+			"node_ready_interval and node_ready_passes cannot be negative")
+	}
+	return phase.NodeReady{Interval: interval, Passes: int(passes)}, nil
 }
 
 // hostBlockAttributes and nodesNestedObject are the host block and the gathered-facts list as the

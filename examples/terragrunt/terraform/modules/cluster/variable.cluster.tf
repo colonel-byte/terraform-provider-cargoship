@@ -147,6 +147,24 @@ variable "timeout" {
   default     = "60m"
 }
 
+variable "upload_limit" {
+  type        = string
+  description = "The most an apply uploads per second, across all hosts together, as a size (4MiB). Unlimited when null"
+  default     = null
+}
+
+variable "node_ready_interval" {
+  type        = string
+  description = "The time between two checks that a restarted node is Ready, as a Go duration. 10s when null"
+  default     = null
+}
+
+variable "node_ready_passes" {
+  type        = number
+  description = "How many checks in a row have to find a restarted node Ready before the apply moves on. 3 when null"
+  default     = null
+}
+
 variable "export_kubeconfig" {
   type        = bool
   description = "Return the cluster's admin credentials in the kubeconfig output. Leave it off unless something consumes them"

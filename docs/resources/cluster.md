@@ -78,6 +78,8 @@ resource "cargoship_cluster" "prod" {
 - `modify_firewall` (Boolean) Rewrite the host firewall (firewalld, ufw or nftables) with the engine's rules.
 - `modify_hosts` (Boolean) Rewrite `/etc/hosts` on every host with the cluster's own nodes.
 - `no_drain_on_destroy` (Boolean) Skip draining each node before it is deleted during a destroy. Faster, and it gives workloads no chance to move.
+- `node_ready_interval` (String) The time between two checks that a restarted node is Ready, as a Go duration. Defaults to `10s`.
+- `node_ready_passes` (Number) How many checks in a row have to find a restarted node Ready before the apply moves on to the next one. Defaults to `3`.
 - `profiles` (Attributes Map) The profiles a host can select, keyed by name. A profile is how a fleet says "every infra node is tainted this way" once rather than per host, and it is also where per-profile concurrency is set.
 
 A host's own `node_labels`, `node_taints` and `ports` **replace** its profile's rather than merging with them; firewall rules are the exception and are unioned. A host that selects a profile this map does not define is a configuration error, since the labels and taints it expected would otherwise silently never exist. (see [below for nested schema](#nestedatt--profiles))
@@ -85,6 +87,7 @@ A host's own `node_labels`, `node_taints` and `ports` **replace** its profile's 
 - `timeout` (String) How long one batch of hosts may spend on a step before the run fails, as a Go duration (`60m`). The step is interrupted when it passes, so set it above the slowest step, an engine upgrade included. Uploads are not limited by it. When unset a step has no deadline and a retry loop gives up after 15 minutes.
 - `trusted_interfaces` (List of String) Network interface names every node's firewall trusts fully, typically a CNI's host devices, `cilium_host` and `lxc+`, so traffic a CNI forwards through the host is classified as trusted on its way out. A trailing `+` matches an interface-name prefix on firewalld and nftables; ufw cannot match a prefix and skips such entries. All traffic arriving on a listed interface reaches the host unfiltered, so list only interfaces the cluster's own workloads sit behind.
 - `trusted_sources` (List of String) Addresses every node's firewall trusts for node-to-node communication, on top of the discovered node addresses and the cluster's pod and service CIDRs that cargoship trusts itself. Each entry is a CIDR block, `10.0.0.0/16`, or an inclusive range, `10.1.2.2-10.1.2.150`. This is what a cloud or DHCP fleet needs, where a node's address is not known when the cluster is written down and nodes come and go. Every entry is trusted as fully as a node is, so keep the blocks as narrow as the fleet allows.
+- `upload_limit` (String) The most an apply uploads per second, across all hosts together, as a size (`512KiB`, `4MiB`). Only file uploads count. Unlimited when unset.
 - `values` (String) Overrides for the values the distro package was built with, as a YAML string (e.g. from `file("values.yaml")` or `yamlencode(...)`).
 - `values_files` (List of String) Paths to YAML values files overriding the values the package ships with. Loaded and merged in order, winning over inline `values`.
 - `worker_concurrency` (String) How many workers are installed or upgraded at a time, as a count (`5`) or a percentage of the batch (`25%`).
