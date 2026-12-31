@@ -143,8 +143,8 @@ variable "allow_downgrade" {
 
 variable "timeout" {
   type        = string
-  description = "How long the phases wait for a host to reach the state they want, as a Go duration"
-  default     = "20m"
+  description = "How long one batch of hosts may spend on a step before the run fails, as a Go duration"
+  default     = "60m"
 }
 
 variable "export_kubeconfig" {

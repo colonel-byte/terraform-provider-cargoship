@@ -312,10 +312,10 @@ func skipModprobe() bool {
 // that has run this once or runs containers at all. CARGOSHIP_E2E_SKIP_MODPROBE=1 turns the
 // loading off entirely and leaves only the check.
 //
-// Cargoship does not do any of this itself: the kernel-modules phase belongs to `prepare` rather
-// than `apply`, it is gated on the package declaring a `kernel` list, and no shipped definition
-// declares one -- so what a node's kernel carries is the machine image's business, which here
-// means this suite's. See docs/dev/e2e-tofu-tests.md.
+// Cargoship does not do any of this here: the kernel-modules phase of an apply is gated on the
+// package declaring a `kernel` list, and no shipped definition declares one -- so what a node's
+// kernel carries is the machine image's business, which here means this suite's. See
+// docs/dev/e2e-tofu-tests.md.
 func requireKernelModules() error {
 	missing, err := missingKernelModules()
 	if err != nil {

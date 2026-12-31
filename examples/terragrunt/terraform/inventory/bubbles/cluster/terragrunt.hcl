@@ -116,5 +116,5 @@ inputs = {
   modify_firewall    = true
   label_nodes        = true
   worker_concurrency = "25%"
-  timeout            = "30m"
+  timeout            = "60m"
 }

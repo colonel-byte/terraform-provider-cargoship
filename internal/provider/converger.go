@@ -71,7 +71,7 @@ type applyOptions struct {
 	AllowUnmanagedNodes bool
 	// AllowDowngrade continues when a host runs a version newer than the package.
 	AllowDowngrade bool
-	// Timeout bounds the retry loops the phases run through.
+	// Timeout bounds each batch of hosts on a step, and the retry loops inside it.
 	Timeout time.Duration
 	// Kubeconfig asks for the cluster's admin credentials to be returned. Nothing is written to
 	// the machine running OpenTofu either way -- see rule 4 of docs/agent/choice-tofu-secrets.md
@@ -103,7 +103,7 @@ type teardownOptions struct {
 	WorkerConcurrent string
 	// NoDrain skips draining a node before deleting it.
 	NoDrain bool
-	// Timeout bounds the retry loops the phases run through.
+	// Timeout bounds each batch of hosts on a step, and the retry loops inside it.
 	Timeout time.Duration
 }
 

@@ -170,7 +170,9 @@ func (r *clusterResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 			"resource per node would contend on the lock and lose the ordering batching expresses.\n\n" +
 			"An apply converges the cluster on the configuration. There is no separate install and upgrade: the engine " +
 			"version already on each host is what tells one from the other, and a downgrade is refused rather than " +
-			"attempted.",
+			"attempted.\n\n" +
+			"An apply reboots a host that is missing a kernel module the package lists, one host at a time, " +
+			"draining it first when it is already in the cluster.",
 		Attributes: map[string]schema.Attribute{
 			"name": schema.StringAttribute{
 				MarkdownDescription: "The cluster's name. It becomes `metadata.name` and the kubeconfig context, and " +
@@ -240,8 +242,10 @@ func (r *clusterResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				Optional: true,
 			},
 			"timeout": schema.StringAttribute{
-				MarkdownDescription: "How long the phases wait for a host to reach the state they want, as a Go " +
-					"duration (`20m`). It bounds the retry loops inside a run, not the run itself.",
+				MarkdownDescription: "How long one batch of hosts may spend on a step before the run fails, as a Go " +
+					"duration (`60m`). The step is interrupted when it passes, so set it above the slowest step, " +
+					"an engine upgrade included. Uploads are not limited by it. When unset a step has no deadline " +
+					"and a retry loop gives up after 15 minutes.",
 				Optional: true,
 			},
 			"export_kubeconfig": schema.BoolAttribute{
