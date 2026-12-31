@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.14.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.13.1...v0.14.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cluster:** deliver the charts a package carries ([#105](https://github.com/colonel-byte/terraform-provider-cargoship/issues/105))
+* **deps:** update module github.com/colonel-byte/cargoship to v0.50.0 ([#76](https://github.com/colonel-byte/terraform-provider-cargoship/issues/76))
+
+### Features
+
+* **cluster:** add upload_limit, node_ready_interval and node_ready_passes ([#103](https://github.com/colonel-byte/terraform-provider-cargoship/issues/103)) ([611304b](https://github.com/colonel-byte/terraform-provider-cargoship/commit/611304b41c3d4ec81aa31f22f6fd682c0514b7f5))
+
+
+### Bug Fixes
+
+* **cluster:** deliver the charts a package carries ([#105](https://github.com/colonel-byte/terraform-provider-cargoship/issues/105)) ([17f08a6](https://github.com/colonel-byte/terraform-provider-cargoship/commit/17f08a688f997eb0dcda8ba6f4566e8ccb6e268c))
+* **cluster:** follow the timeout and kernel module changes of cargoship v0.50 ([#102](https://github.com/colonel-byte/terraform-provider-cargoship/issues/102)) ([7c67a7e](https://github.com/colonel-byte/terraform-provider-cargoship/commit/7c67a7e8ad80a9445906be9361ab5d76359dff39))
+* **deps:** update module github.com/colonel-byte/cargoship to v0.50.0 ([#76](https://github.com/colonel-byte/terraform-provider-cargoship/issues/76)) ([21f224b](https://github.com/colonel-byte/terraform-provider-cargoship/commit/21f224b1776218e19f6e310205f5dfe5ff12a31c))
+
+
+### Documentation
+
+* **facts:** name upstream and k0s as engines the data source reads ([#104](https://github.com/colonel-byte/terraform-provider-cargoship/issues/104)) ([ccd822f](https://github.com/colonel-byte/terraform-provider-cargoship/commit/ccd822f0150b5239f936d560b5e7e1f650412599))
+
+
+### Miscellaneous
+
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.8 ([#100](https://github.com/colonel-byte/terraform-provider-cargoship/issues/100)) ([f639c9d](https://github.com/colonel-byte/terraform-provider-cargoship/commit/f639c9d6e108e800e094b0ed78c97abd556ff642))
+* **deps:** update module github.com/go-openapi/validate to v1.2.2 ([#99](https://github.com/colonel-byte/terraform-provider-cargoship/issues/99)) ([d146d63](https://github.com/colonel-byte/terraform-provider-cargoship/commit/d146d63bac758c24591fc56347a319d9e3024d5f))
+* **deps:** update openapi ([#101](https://github.com/colonel-byte/terraform-provider-cargoship/issues/101)) ([5342fbd](https://github.com/colonel-byte/terraform-provider-cargoship/commit/5342fbd8c0f466106bf223469abd7e13289379e6))
+* **deps:** update openapi ([#97](https://github.com/colonel-byte/terraform-provider-cargoship/issues/97)) ([e500584](https://github.com/colonel-byte/terraform-provider-cargoship/commit/e500584e71425b450fb8507415ca02ff3e0a03c3))
+
 ## [0.13.1](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.13.0...v0.13.1) (2026-12-29)
 
 
