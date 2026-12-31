@@ -36,7 +36,7 @@ inputs = {
     }
   }
 
-  timeout = "20m"
+  timeout = "60m"
 
   # A staging cluster is rebuilt often, so leave the workloads where they are on the way down.
   no_drain_on_destroy = true

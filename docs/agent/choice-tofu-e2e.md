@@ -30,7 +30,7 @@ Both guard failures that were found the expensive way, and both masquerade as so
 
 **Kernel modules.** Without the legacy iptables tables, k3s starts, notifies readiness, and shuts itself down about three seconds later - `kube-proxy exited: iptables is not available on this host` - and systemd restarts it for the whole phase timeout. Seventy-seven restarts in eleven minutes, exit status 0 every time, and nothing from cargoship to say why; the explanation is only in the node's journal.
 
-Cargoship does not load these itself, and that is not an oversight in the suite: `PrepareKernelModules` belongs to `action.NewPrepare` rather than to `NewApply`, it is gated on `opts.ModifyModules`, and it is gated again on the package declaring `spec.config.os.kernel`, which no shipped definition under `example/` does. What a node's kernel carries is the machine image's business - and a bootloose container's image is the suite's business. The provider has no prepare surface at all, so a fleet driven only through OpenTofu never runs those phases.
+Cargoship does not load these here, and that is not an oversight in the suite: `PrepareKernelModules` is part of `NewApply` since cargoship v0.50, but it is gated on the package declaring `spec.config.os.kernel`, which no shipped definition under `example/` does. What a node's kernel carries is the machine image's business - and a bootloose container's image is the suite's business. A fleet driven through OpenTofu with a package that does declare one is rebooted by the apply, host by host.
 
 The loading happens from a throwaway privileged container with `/lib/modules` mounted, because the Ubuntu node image carries no kmod - no `modprobe`, no `insmod`. Modules belong to the host kernel, so one container loads them for every machine. `CARGOSHIP_E2E_SKIP_MODPROBE=1` turns the loading off and keeps the check, for a machine whose kernel is not a test's to change.
 
@@ -54,7 +54,7 @@ What the two buy on top of each other is the guest. Ubuntu containers against Ro
 
 ## Why the phase timeout is tunable
 
-`CARGOSHIP_E2E_TOFU_PHASE_TIMEOUT` exists for diagnosis, not for tuning. A phase that is going to fail waits out its whole timeout first, so investigating at the module's own 20 minutes costs twenty minutes to arrive at an error that six reaches in six. It is the `timeout` the configuration hands the provider, so it changes nothing else.
+`CARGOSHIP_E2E_TOFU_PHASE_TIMEOUT` exists for diagnosis, not for tuning. A phase that is going to fail waits out its whole timeout first, so investigating at the suite's default 20 minutes costs twenty minutes to arrive at an error that six reaches in six. It is the `timeout` the configuration hands the provider, so it changes nothing else.
 
 ## What the walk has proven, and what it found
 

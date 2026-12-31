@@ -5,6 +5,7 @@ subcategory: ""
 description: |-
   A Kubernetes cluster cargoship installs, joins and upgrades. One resource holds every host: cargoship takes a cluster-wide lock and starts controllers in a batch of one for quorum, so a resource per node would contend on the lock and lose the ordering batching expresses.
   An apply converges the cluster on the configuration. There is no separate install and upgrade: the engine version already on each host is what tells one from the other, and a downgrade is refused rather than attempted.
+  An apply reboots a host that is missing a kernel module the package lists, one host at a time, draining it first when it is already in the cluster.
 ---
 
 # cargoship_cluster (Resource)
@@ -12,6 +13,8 @@ description: |-
 A Kubernetes cluster cargoship installs, joins and upgrades. One resource holds every host: cargoship takes a cluster-wide lock and starts controllers in a batch of one for quorum, so a resource per node would contend on the lock and lose the ordering batching expresses.
 
 An apply converges the cluster on the configuration. There is no separate install and upgrade: the engine version already on each host is what tells one from the other, and a downgrade is refused rather than attempted.
+
+An apply reboots a host that is missing a kernel module the package lists, one host at a time, draining it first when it is already in the cluster.
 
 ## Example Usage
 
@@ -79,7 +82,7 @@ resource "cargoship_cluster" "prod" {
 
 A host's own `node_labels`, `node_taints` and `ports` **replace** its profile's rather than merging with them; firewall rules are the exception and are unioned. A host that selects a profile this map does not define is a configuration error, since the labels and taints it expected would otherwise silently never exist. (see [below for nested schema](#nestedatt--profiles))
 - `retain_on_destroy` (Boolean) Leave the cluster running when the resource is destroyed, dropping it from state with a warning instead of resetting it. Destroying resets by default, because that is what destroy means everywhere else.
-- `timeout` (String) How long the phases wait for a host to reach the state they want, as a Go duration (`20m`). It bounds the retry loops inside a run, not the run itself.
+- `timeout` (String) How long one batch of hosts may spend on a step before the run fails, as a Go duration (`60m`). The step is interrupted when it passes, so set it above the slowest step, an engine upgrade included. Uploads are not limited by it. When unset a step has no deadline and a retry loop gives up after 15 minutes.
 - `trusted_interfaces` (List of String) Network interface names every node's firewall trusts fully, typically a CNI's host devices, `cilium_host` and `lxc+`, so traffic a CNI forwards through the host is classified as trusted on its way out. A trailing `+` matches an interface-name prefix on firewalld and nftables; ufw cannot match a prefix and skips such entries. All traffic arriving on a listed interface reaches the host unfiltered, so list only interfaces the cluster's own workloads sit behind.
 - `trusted_sources` (List of String) Addresses every node's firewall trusts for node-to-node communication, on top of the discovered node addresses and the cluster's pod and service CIDRs that cargoship trusts itself. Each entry is a CIDR block, `10.0.0.0/16`, or an inclusive range, `10.1.2.2-10.1.2.150`. This is what a cloud or DHCP fleet needs, where a node's address is not known when the cluster is written down and nodes come and go. Every entry is trusted as fully as a node is, so keep the blocks as narrow as the fleet allows.
 - `values` (String) Overrides for the values the distro package was built with, as a YAML string (e.g. from `file("values.yaml")` or `yamlencode(...)`).

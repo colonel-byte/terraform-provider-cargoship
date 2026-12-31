@@ -100,9 +100,8 @@ func definitionPath() string {
 // phaseTimeoutEnvVar is how long a phase waits on a host, as a Go duration. It is the `timeout`
 // the configuration hands the provider.
 //
-// The default is the module's own, and the reason to lower it is diagnosis: a phase that is going
-// to fail waits out the whole timeout first, so a run investigating a failure spends twenty
-// minutes arriving at it. Six is enough for an engine that is going to start to have started.
+// The reason to lower it is diagnosis: a phase that is going to fail waits out the whole timeout
+// first, so a run investigating a failure spends twenty minutes arriving at it. Six is enough for an engine that is going to start to have started.
 const phaseTimeoutEnvVar = "CARGOSHIP_E2E_TOFU_PHASE_TIMEOUT"
 
 func phaseTimeout() string {
