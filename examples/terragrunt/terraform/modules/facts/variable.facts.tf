@@ -24,7 +24,7 @@ variable "load_balancer" {
 
 variable "distro" {
   type        = string
-  description = "The engine to read: k3s or rke2. It is what tells cargoship which version string to look for on each host"
+  description = "The engine to read: k3s, rke2, upstream (kubeadm) or k0s. It is what tells cargoship which version string to look for on each host"
 }
 
 variable "hosts" {

@@ -94,7 +94,7 @@ func (d *clusterFactsDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Required: true,
 			},
 			"distro": schema.StringAttribute{
-				MarkdownDescription: "The engine to read: `k3s` or `rke2`. It is what tells cargoship which version " +
+				MarkdownDescription: "The engine to read: `k3s`, `rke2`, `upstream` (kubeadm) or `k0s`. It is what tells cargoship which version " +
 					"string to look for on each host.",
 				Required: true,
 			},

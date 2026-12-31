@@ -33,6 +33,7 @@ import (
 	"github.com/colonel-byte/cargoship/pkg/phase"
 	"github.com/colonel-byte/cargoship/pkg/riglogger"
 	"github.com/colonel-byte/cargoship/pkg/throttle"
+	"github.com/colonel-byte/cargoship/types/distrocfg"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/zarf-dev/zarf/src/pkg/logger"
 )
@@ -123,7 +124,7 @@ type converger interface {
 	// nothing, which is what lets a data source and a resource's Read share it.
 	Refresh(ctx context.Context, c *cluster.Cluster, distroID string) ([]hostFacts, error)
 	// DistroFromPackage loads the package's definition and returns the engine type it carries
-	// (e.g. "k3s" or "rke2").
+	// ("k3s", "rke2", "upstream" or "k0s").
 	DistroFromPackage(ctx context.Context, pkg string) (string, error)
 	// Apply converges the cluster on the configuration: one phase list covering install, join
 	// and upgrade, each phase gated by its own ShouldRun, which is why Create and Update are the
@@ -166,7 +167,8 @@ type cargoshipConverger struct {
 func (c cargoshipConverger) Refresh(ctx context.Context, cfg *cluster.Cluster, distroID string) ([]hostFacts, error) {
 	ctx = withTofuLogger(ctx)
 	if distroID == "" {
-		return nil, fmt.Errorf("distro is required: the engine to read, %q or %q", "k3s", "rke2")
+		return nil, fmt.Errorf("distro is required: the engine to read, one of %q, %q, %q or %q",
+			distrocfg.DistroK3S, distrocfg.DistroRKE2, distrocfg.DistroUpstream, distrocfg.DistroK0s)
 	}
 
 	refresh, err := action.NewRefresh(action.RefreshOptions{

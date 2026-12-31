@@ -35,7 +35,7 @@ output "installed_versions" {
 
 ### Required
 
-- `distro` (String) The engine to read: `k3s` or `rke2`. It is what tells cargoship which version string to look for on each host.
+- `distro` (String) The engine to read: `k3s`, `rke2`, `upstream` (kubeadm) or `k0s`. It is what tells cargoship which version string to look for on each host.
 - `load_balancer` (String) The address clients use to reach the control plane. Nothing is contacted through it here -- the facts are read over SSH -- but the cluster document requires it.
 - `name` (String) The cluster's name. It becomes `metadata.name` in the cluster document cargoship reads.
 
