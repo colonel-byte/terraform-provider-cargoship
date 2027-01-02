@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.14.1](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.14.0...v0.14.1) (2027-01-02)
+
+
+### Miscellaneous
+
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.10 ([#107](https://github.com/colonel-byte/terraform-provider-cargoship/issues/107)) ([0ced68f](https://github.com/colonel-byte/terraform-provider-cargoship/commit/0ced68f359ef02b595b0c2c4b5af552d2fd09872))
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.11 ([#112](https://github.com/colonel-byte/terraform-provider-cargoship/issues/112)) ([f4d6a85](https://github.com/colonel-byte/terraform-provider-cargoship/commit/f4d6a8528f13152e07750c890438f037fe8c8cd1))
+* **deps:** update module github.com/bodgit/sevenzip to v1.6.12 ([#115](https://github.com/colonel-byte/terraform-provider-cargoship/issues/115)) ([9589f7b](https://github.com/colonel-byte/terraform-provider-cargoship/commit/9589f7bca1c03ff7870912ed89ea5db999aeb94c))
+* **deps:** update module github.com/go-openapi/go-yaml to v0.2.1 ([#114](https://github.com/colonel-byte/terraform-provider-cargoship/issues/114)) ([36c36dc](https://github.com/colonel-byte/terraform-provider-cargoship/commit/36c36dcf0c41192e2cba63d6128980d9601cc701))
+* **deps:** update module github.com/nwaples/rardecode/v2 to v2.4.8 ([#110](https://github.com/colonel-byte/terraform-provider-cargoship/issues/110)) ([5d68f0a](https://github.com/colonel-byte/terraform-provider-cargoship/commit/5d68f0ac5de538cacccaaa9b9d69d848a1e3d218))
+* **deps:** update openapi ([#111](https://github.com/colonel-byte/terraform-provider-cargoship/issues/111)) ([a077e78](https://github.com/colonel-byte/terraform-provider-cargoship/commit/a077e7867e17af188ecceec4608bc87971cb518d))
+* **deps:** update openapi ([#113](https://github.com/colonel-byte/terraform-provider-cargoship/issues/113)) ([2897828](https://github.com/colonel-byte/terraform-provider-cargoship/commit/2897828d5d7d9df8f8dff8a9b34694b95534ab57))
+* **deps:** update openapi to v0.32.0 ([#109](https://github.com/colonel-byte/terraform-provider-cargoship/issues/109)) ([03b0e03](https://github.com/colonel-byte/terraform-provider-cargoship/commit/03b0e0373cda230d5108c1a63d4cde0308617ece))
+
 ## [0.14.0](https://github.com/colonel-byte/terraform-provider-cargoship/compare/v0.13.1...v0.14.0) (2026-12-31)
 
 
